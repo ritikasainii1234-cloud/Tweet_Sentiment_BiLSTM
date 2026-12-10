@@ -1,4 +1,4 @@
-# Tweet Sentiment Classification (RNN / LSTM, PyTorch)
+Tweet Sentiment Classification using Bidirectional LSTM (PyTorch)
 
 Sentiment classification with recurrent neural networks in PyTorch, built during my AI/ML
 internship at the Open Source Intelligence Lab, IIT Guwahati.
