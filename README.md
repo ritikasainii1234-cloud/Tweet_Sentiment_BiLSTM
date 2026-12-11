@@ -10,6 +10,8 @@ Sentiment classification of tweets using recurrent neural networks in PyTorch, d
 
 TweetEval (sentiment), loaded using Hugging Face `datasets`.
 
+- Training set: 45,615 tweets
+- Validation set: 2,000 tweets
 - Test set: 12,284 tweets
 - Classes: Negative, Neutral, Positive
 
@@ -28,23 +30,26 @@ TweetEval (sentiment), loaded using Hugging Face `datasets`.
 - Learning rate: 0.001
 - Epochs: 8
 - Batch size: 64
+- Loss function: Cross Entropy Loss
 - Best checkpoint selected using validation accuracy.
 
 ## Results (Test Set)
 
 | Class | Precision | Recall | F1 |
 |---|---:|---:|---:|
-| Negative | 0.581 | 0.474 | 0.522 |
-| Neutral | 0.601 | 0.628 | 0.614 |
-| Positive | 0.515 | 0.616 | 0.561 |
+| Negative | 0.596 | 0.466 | 0.523 |
+| Neutral | 0.599 | 0.679 | 0.637 |
+| Positive | 0.556 | 0.575 | 0.565 |
 
-**Accuracy: 57.6% | Macro F1: 0.566**
+**Accuracy: 59.0% | Macro F1: 0.575**
 
 ## Error Analysis
 
-Out of 12,284 test tweets, 5,211 were misclassified.
+Out of 12,284 test tweets, 5,038 were misclassified.
 
-Approximately 90% of the errors involved the neutral class. The largest confusion pattern was negative tweets predicted as neutral (1,733 tweets).
+Approximately 91.3% of the misclassification errors involved the neutral class.
+
+The largest confusion pattern was negative tweets predicted as neutral (1,844 tweets).
 
 Sampled errors revealed common challenges such as:
 
@@ -58,7 +63,8 @@ Sampled errors revealed common challenges such as:
 - Pretrained word embeddings such as GloVe
 - Retaining emojis during preprocessing
 - Class weighting to address class imbalance
-- Fine-tuning transformer-based models
+- Hyperparameter tuning
+- Fine-tuning transformer-based models such as BERTweet
 
 ## How to Run
 
